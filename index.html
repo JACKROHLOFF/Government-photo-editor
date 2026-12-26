@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Citizenship Photo Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Canada citizenship · print</p>
+          <h1>Photo Editor</h1>
+        </div>
+        <p class="topbar-spec">50 × 70 mm · head 31–36 mm · 600 DPI</p>
+      </header>
+
+      <main class="layout">
+        <section class="bench" aria-label="Photo preview">
+          <div class="stage-wrap">
+            <div id="callouts" class="callouts">
+              <div class="callout callout--band" data-line="band">
+                <strong>Top of skull</strong>
+                <span>The scalp / natural top of the head, not the hair. Keep it inside the blue band.</span>
+              </div>
+              <div class="callout callout--center" data-line="center">
+                <strong>Center of face</strong>
+                <span>Line the nose up with the dashed line.</span>
+              </div>
+              <div class="callout callout--chin" data-line="chin">
+                <strong>Bottom of chin</strong>
+                <span>Sit the lowest point of the chin on the red line.</span>
+              </div>
+              <div class="callout callout--shoulders" data-line="shoulders">
+                <strong>Shoulders</strong>
+                <span>Both shoulders should show in this lower area.</span>
+              </div>
+            </div>
+            <div
+              id="stage"
+              class="stage"
+              tabindex="0"
+              role="application"
+              aria-label="Photo canvas. Drop an image, then drag to move, scroll to scale, and use arrow keys to nudge."
+            >
+              <canvas id="photoCanvas" width="1181" height="1654"></canvas>
+              <svg
+                id="overlay"
+                class="overlay"
+                viewBox="0 0 50 70"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              ></svg>
+              <div id="emptyState" class="empty-state">
+                <strong>Drop a headshot</strong>
+                <span>PNG with the background already removed works best.</span>
+                <label class="file-link">
+                  Choose a file
+                  <input id="fileInput" type="file" accept="image/*" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <p class="hint">
+            Drag to move · scroll to scale · arrows to nudge. Chin on the red
+            line, top of skull in the blue band.
+          </p>
+        </section>
+
+        <aside class="panel">
+          <section class="panel-block">
+            <h2>Align</h2>
+            <label class="control">
+              <span>Scale</span>
+              <input id="scaleSlider" type="range" min="25" max="400" value="100" disabled />
+              <output id="scaleValue">—</output>
+            </label>
+            <label class="control">
+              <span>Rotate</span>
+              <input id="rotateSlider" type="range" min="-15" max="15" step="0.1" value="0" disabled />
+              <output id="rotateValue">0°</output>
+            </label>
+            <div class="button-row">
+              <button id="fitBtn" type="button" disabled>Fit to frame</button>
+              <button id="resetBtn" type="button" disabled>Reset</button>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <h2>Guides</h2>
+            <label class="toggle">
+              <input id="overlayToggle" type="checkbox" checked />
+              <span>Show head template</span>
+            </label>
+            <label class="control">
+              <span>Guide opacity</span>
+              <input id="opacitySlider" type="range" min="20" max="100" value="80" />
+              <output id="opacityValue">80%</output>
+            </label>
+            <dl class="legend">
+              <div>
+                <dt><span class="swatch swatch--band"></span> Blue band</dt>
+                <dd>Top of the skull (scalp, not hair). It must sit between the two blue lines.</dd>
+              </div>
+              <div>
+                <dt><span class="swatch swatch--chin"></span> Red line</dt>
+                <dd>Bottom of the chin. Place the chin on this line first, then scale.</dd>
+              </div>
+              <div>
+                <dt><span class="swatch swatch--center"></span> Dashed line</dt>
+                <dd>Center of the face. The nose should sit on this line.</dd>
+              </div>
+              <div>
+                <dt><span class="swatch swatch--oval"></span> Oval</dt>
+                <dd>Rough face area. Eyes, nose, and mouth should fall inside it.</dd>
+              </div>
+              <div>
+                <dt><span class="swatch swatch--shoulders"></span> Lower curve</dt>
+                <dd>Shoulders. Both should be visible below the chin.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel-block">
+            <h2>Download for CVS</h2>
+            <p class="export-note">
+              The 4×6 sheet is already the right shape for a CVS print.
+              Overlay is never included in the file.
+            </p>
+            <div class="button-stack">
+              <button id="sheetBtn" type="button" class="primary" disabled>
+                4×6 JPEG for CVS (2 copies)
+              </button>
+              <button id="jpegBtn" type="button" disabled>Single JPEG · 50×70 mm</button>
+              <button id="pngBtn" type="button" disabled>Single PNG · 50×70 mm</button>
+            </div>
+            <ol class="print-steps">
+              <li>Order a regular <strong>4×6 print</strong> at CVS Photo — not the passport-photo counter.</li>
+              <li>Choose <strong>borderless</strong>. Do not add a white border (that would shrink the photos).</li>
+              <li>Turn <strong>crop / zoom off</strong> so the whole sheet is in the preview.</li>
+              <li>Turn <strong>auto-enhance</strong> and color correction off.</li>
+              <li>After pickup, the printed 50 mm bar should measure 50 mm. Cut on the black boxes.</li>
+            </ol>
+          </section>
+
+          <p class="disclaimer">
+            IRCC asks for unaltered studio photos. This tool only helps you size
+            and place a cutout on a white 50×70 mm print. It does not guarantee
+            the photo will be accepted.
+          </p>
+        </aside>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
