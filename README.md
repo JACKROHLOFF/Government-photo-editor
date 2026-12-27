@@ -38,4 +38,4 @@ A photo with the background already removed works best, since the page places it
 
 ---
 
-Not affiliated with the Government of Canada. The guides help you place a photo but don't check it or guarantee it will be accepted. Canada asks for an unaltered photo taken by a commercial photographer, so read the [current photo rules](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/citizenship-application-photograph-specifications.html) first. No license has been chosen yet.
+Not affiliated with the Government of Canada. The guides help you place a photo but don't check it or guarantee it will be accepted. Canada asks for an unaltered photo taken by a commercial photographer, so read the [current photo rules](https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/citizenship-application-photograph-specifications.html) first.
