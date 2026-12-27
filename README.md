@@ -2,7 +2,7 @@
 
 A web page that sizes and lines up a headshot for a Canadian citizenship application, so the print comes out at the right measurements.
 
-<!-- Screenshot: index.html with a photo lined up in the guides. Use a stock or drawn face, not a real applicant. Save it as docs/editor.png and replace this comment with ![A headshot lined up with the head, chin and shoulder guides](docs/editor.png) -->
+![A drawn headshot lined up with the head, chin and shoulder guides](docs/editor.png)
 
 ## What it does
 
